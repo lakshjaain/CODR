@@ -5,18 +5,14 @@ import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import { Button } from "@/components/ui/button";
 import {
     Zap,
-    Settings,
-    ChevronDown,
-    Code2,
     Terminal,
     Play,
-    Cpu
 } from "lucide-react";
 import { CodeEditor } from "@/components/editor/CodeEditor";
 import { cn } from "@/lib/utils";
+import { ResizableLayout } from "@/components/editor/ResizableLayout";
 
 export default function ProjectEditorPage() {
-    const [prompt, setPrompt] = useState("");
     const [isGenerating, setIsGenerating] = useState(false);
     const [activeTab, setActiveTab] = useState("frontend");
 
@@ -25,6 +21,72 @@ export default function ProjectEditorPage() {
         // Simulate generation
         setTimeout(() => setIsGenerating(false), 2000);
     };
+
+    const RightPanel = (
+        <div className="h-full flex flex-col bg-surface/30">
+            <div className="h-10 border-b border-border flex items-center px-4 font-medium text-xs text-muted-foreground uppercase tracking-wider shrink-0">
+                Model Comparison
+            </div>
+            <div className="p-4 flex-1 overflow-y-auto space-y-6">
+                {/* Model A */}
+                <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                        <div className="font-medium text-sm text-indigo-400">Claude 3.5 Sonnet</div>
+                        <div className="text-xs font-bold text-emerald-400">98% Match</div>
+                    </div>
+                    <div className="space-y-1">
+                        <div className="flex justify-between text-xs text-muted-foreground">
+                            <span>Performance</span>
+                            <span className="text-foreground">High</span>
+                        </div>
+                        <div className="h-1.5 w-full bg-surface rounded-full overflow-hidden">
+                            <div className="h-full bg-emerald-500 w-11/12 rounded-full" />
+                        </div>
+                    </div>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                        Best for complex logic and creative tasks. Generated code is cleaner and more modular.
+                    </p>
+                    <Button variant="outline" size="sm" className="w-full h-8 text-xs">
+                        Use This Version
+                    </Button>
+                </div>
+
+                <div className="h-px bg-border" />
+
+                {/* Model B */}
+                <div className="space-y-3 opacity-60 hover:opacity-100 transition-opacity">
+                    <div className="flex items-center justify-between">
+                        <div className="font-medium text-sm text-blue-400">Gemini 2.0</div>
+                        <div className="text-xs font-bold text-emerald-400/70">92% Match</div>
+                    </div>
+                    <div className="space-y-1">
+                        <div className="flex justify-between text-xs text-muted-foreground">
+                            <span>Performance</span>
+                            <span className="text-foreground">Very High</span>
+                        </div>
+                        <div className="h-1.5 w-full bg-surface rounded-full overflow-hidden">
+                            <div className="h-full bg-blue-500 w-full rounded-full" />
+                        </div>
+                    </div>
+                    <p className="text-xs text-muted-foreground leading-relaxed">
+                        Extremely fast and accurate for standard patterns.
+                    </p>
+                    <Button variant="outline" size="sm" className="w-full h-8 text-xs">
+                        Use This Version
+                    </Button>
+                </div>
+
+                <div className="mt-8 p-3 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-300">
+                    <div className="font-semibold mb-1 flex items-center gap-1">
+                        <Zap className="w-3 h-3" />
+                        Merge Suggestion
+                    </div>
+                    Use Claude for backend logic and Gemini for frontend components?
+                    <Button size="sm" variant="link" className="h-auto p-0 text-indigo-400 ml-1">Apply Merge</Button>
+                </div>
+            </div>
+        </div>
+    );
 
     return (
         <DashboardLayout className="flex flex-col h-screen overflow-hidden">
@@ -45,68 +107,12 @@ export default function ProjectEditorPage() {
                 </div>
             </header>
 
-            {/* Main Split View */}
-            <div className="flex-1 flex overflow-hidden">
-
-                {/* Left Panel: Inputs */}
-                <div className="w-80 border-r border-border bg-surface/30 flex flex-col shrink-0">
-                    <div className="p-4 flex-1 overflow-y-auto">
-                        <div className="space-y-4">
-                            <div className="space-y-2">
-                                <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                                    Prompt
-                                </label>
-                                <textarea
-                                    value={prompt}
-                                    onChange={(e) => setPrompt(e.target.value)}
-                                    placeholder="Describe your app..."
-                                    className="w-full h-40 bg-background border border-border rounded-lg p-3 text-sm focus:ring-1 focus:ring-primary focus:border-primary resize-none transition-all placeholder:text-muted-foreground/50"
-                                    autoFocus
-                                />
-                            </div>
-
-                            <div className="space-y-2">
-                                <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                                    Model
-                                </label>
-                                <div className="p-3 bg-background border border-border rounded-lg space-y-3">
-                                    <div className="flex items-center justify-between">
-                                        <div className="flex items-center gap-2">
-                                            <Cpu className="w-4 h-4 text-indigo-400" />
-                                            <span className="text-sm font-medium">Claude 3.5 Sonnet</span>
-                                        </div>
-                                        <Button variant="ghost" size="icon" className="h-6 w-6">
-                                            <ChevronDown className="w-3 h-3" />
-                                        </Button>
-                                    </div>
-                                    <div className="flex items-center gap-2 pt-2 border-t border-border">
-                                        <label className="text-xs flex items-center gap-2 cursor-pointer hover:text-primary transition-colors">
-                                            <input type="checkbox" className="rounded border-border bg-surface text-primary focus:ring-primary/20 accent-primary" />
-                                            Compare with Gemini 2.0
-                                        </label>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="space-y-2">
-                                <Button
-                                    onClick={handleGenerate}
-                                    disabled={isGenerating || !prompt}
-                                    className="w-full"
-                                    isLoading={isGenerating}
-                                >
-                                    {!isGenerating && <Zap className="w-4 h-4 mr-2" />}
-                                    {isGenerating ? "Generating..." : "Generate Code"}
-                                </Button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+            {/* Main Split View with Resizable Layout */}
+            <ResizableLayout rightPanel={RightPanel}>
                 {/* Center Panel: Code Preview */}
                 <div className="flex-1 flex flex-col min-w-0 bg-[#0d1117]">
                     {/* Tabs */}
-                    <div className="h-10 border-b border-border bg-surface/50 flex items-center px-2 gap-1 overflow-x-auto">
+                    <div className="h-10 border-b border-border bg-surface/50 flex items-center px-2 gap-1 overflow-x-auto shrink-0">
                         {['Frontend', 'Backend', 'Database'].map((tab) => (
                             <button
                                 key={tab}
@@ -157,12 +163,12 @@ CREATE TABLE users (
                     </div>
 
                     {/* Terminal */}
-                    <div className="h-48 border-t border-border bg-surface/20 flex flex-col">
+                    <div className="h-48 border-t border-border bg-surface/20 flex flex-col shrink-0">
                         <div className="h-8 border-b border-border flex items-center px-4 gap-2 text-xs font-medium text-muted-foreground select-none">
                             <Terminal className="w-3 h-3" />
                             Console
                         </div>
-                        <div className="p-2 font-mono text-xs text-muted-foreground overflow-auto">
+                        <div className="p-2 font-mono text-xs text-muted-foreground overflow-auto flex-1">
                             &gt; Ready to generate...
                             <br />
                             {isGenerating && (
@@ -174,72 +180,7 @@ CREATE TABLE users (
                         </div>
                     </div>
                 </div>
-
-                {/* Right Panel: Model Comparison */}
-                <div className="w-80 border-l border-border bg-surface/30 flex flex-col shrink-0">
-                    <div className="h-10 border-b border-border flex items-center px-4 font-medium text-xs text-muted-foreground uppercase tracking-wider">
-                        Model Comparison
-                    </div>
-                    <div className="p-4 flex-1 overflow-y-auto space-y-6">
-                        {/* Model A */}
-                        <div className="space-y-3">
-                            <div className="flex items-center justify-between">
-                                <div className="font-medium text-sm text-indigo-400">Claude 3.5 Sonnet</div>
-                                <div className="text-xs font-bold text-emerald-400">98% Match</div>
-                            </div>
-                            <div className="space-y-1">
-                                <div className="flex justify-between text-xs text-muted-foreground">
-                                    <span>Performance</span>
-                                    <span className="text-foreground">High</span>
-                                </div>
-                                <div className="h-1.5 w-full bg-surface rounded-full overflow-hidden">
-                                    <div className="h-full bg-emerald-500 w-11/12 rounded-full" />
-                                </div>
-                            </div>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
-                                Best for complex logic and creative tasks. Generated code is cleaner and more modular.
-                            </p>
-                            <Button variant="outline" size="sm" className="w-full h-8 text-xs">
-                                Use This Version
-                            </Button>
-                        </div>
-
-                        <div className="h-px bg-border" />
-
-                        {/* Model B */}
-                        <div className="space-y-3 opacity-60 hover:opacity-100 transition-opacity">
-                            <div className="flex items-center justify-between">
-                                <div className="font-medium text-sm text-blue-400">Gemini 2.0</div>
-                                <div className="text-xs font-bold text-emerald-400/70">92% Match</div>
-                            </div>
-                            <div className="space-y-1">
-                                <div className="flex justify-between text-xs text-muted-foreground">
-                                    <span>Performance</span>
-                                    <span className="text-foreground">Very High</span>
-                                </div>
-                                <div className="h-1.5 w-full bg-surface rounded-full overflow-hidden">
-                                    <div className="h-full bg-blue-500 w-full rounded-full" />
-                                </div>
-                            </div>
-                            <p className="text-xs text-muted-foreground leading-relaxed">
-                                Extremely fast and accurate for standard patterns.
-                            </p>
-                            <Button variant="outline" size="sm" className="w-full h-8 text-xs">
-                                Use This Version
-                            </Button>
-                        </div>
-
-                        <div className="mt-8 p-3 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-300">
-                            <div className="font-semibold mb-1 flex items-center gap-1">
-                                <Zap className="w-3 h-3" />
-                                Merge Suggestion
-                            </div>
-                            Use Claude for backend logic and Gemini for frontend components?
-                            <Button size="sm" variant="link" className="h-auto p-0 text-indigo-400 ml-1">Apply Merge</Button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            </ResizableLayout>
         </DashboardLayout>
     );
 }

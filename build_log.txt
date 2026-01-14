@@ -1,0 +1,133 @@
+
+> build-ai@0.1.0 build
+> next build
+
+ΓÜá Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of C:\Users\ASUS\package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * C:\Users\ASUS\Desktop\CODR\package-lock.json
+
+Γû▓ Next.js 16.1.1 (Turbopack)
+
+  Creating an optimized production build ...
+
+> Build error occurred
+Error: Turbopack build failed with 4 errors:
+./Desktop/CODR/src/components/ui/resizable.tsx:4:1
+Export PanelGroup doesn't exist in target module
+  2 |
+  3 | import { GripVertical } from "lucide-react"
+> 4 | import { Panel, PanelGroup, PanelResizeHandle } from "react-resizable-panels"
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 |
+  6 | import { cn } from "@/lib/utils"
+  7 |
+
+The export PanelGroup was not found in module [project]/Desktop/CODR/node_modules/react-resizable-panels/dist/react-resizable-panels.js [app-client] (ecmascript).
+Did you mean to import Panel?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./Desktop/CODR/src/components/ui/resizable.tsx [Client Component Browser]
+    ./Desktop/CODR/src/components/editor/ResizableLayout.tsx [Client Component Browser]
+    ./Desktop/CODR/src/app/project/page.tsx [Client Component Browser]
+    ./Desktop/CODR/src/app/project/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./Desktop/CODR/src/components/ui/resizable.tsx [Client Component SSR]
+    ./Desktop/CODR/src/components/editor/ResizableLayout.tsx [Client Component SSR]
+    ./Desktop/CODR/src/app/project/page.tsx [Client Component SSR]
+    ./Desktop/CODR/src/app/project/page.tsx [Server Component]
+
+
+./Desktop/CODR/src/components/ui/resizable.tsx:4:1
+Export PanelGroup doesn't exist in target module
+  2 |
+  3 | import { GripVertical } from "lucide-react"
+> 4 | import { Panel, PanelGroup, PanelResizeHandle } from "react-resizable-panels"
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 |
+  6 | import { cn } from "@/lib/utils"
+  7 |
+
+The export PanelGroup was not found in module [project]/Desktop/CODR/node_modules/react-resizable-panels/dist/react-resizable-panels.js [app-ssr] (ecmascript).
+Did you mean to import Panel?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./Desktop/CODR/src/components/ui/resizable.tsx [Client Component Browser]
+    ./Desktop/CODR/src/components/editor/ResizableLayout.tsx [Client Component Browser]
+    ./Desktop/CODR/src/app/project/page.tsx [Client Component Browser]
+    ./Desktop/CODR/src/app/project/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./Desktop/CODR/src/components/ui/resizable.tsx [Client Component SSR]
+    ./Desktop/CODR/src/components/editor/ResizableLayout.tsx [Client Component SSR]
+    ./Desktop/CODR/src/app/project/page.tsx [Client Component SSR]
+    ./Desktop/CODR/src/app/project/page.tsx [Server Component]
+
+
+./Desktop/CODR/src/components/ui/resizable.tsx:4:1
+Export PanelResizeHandle doesn't exist in target module
+  2 |
+  3 | import { GripVertical } from "lucide-react"
+> 4 | import { Panel, PanelGroup, PanelResizeHandle } from "react-resizable-panels"
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 |
+  6 | import { cn } from "@/lib/utils"
+  7 |
+
+The export PanelResizeHandle was not found in module [project]/Desktop/CODR/node_modules/react-resizable-panels/dist/react-resizable-panels.js [app-client] (ecmascript).
+Did you mean to import Panel?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./Desktop/CODR/src/components/ui/resizable.tsx [Client Component Browser]
+    ./Desktop/CODR/src/components/editor/ResizableLayout.tsx [Client Component Browser]
+    ./Desktop/CODR/src/app/project/page.tsx [Client Component Browser]
+    ./Desktop/CODR/src/app/project/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./Desktop/CODR/src/components/ui/resizable.tsx [Client Component SSR]
+    ./Desktop/CODR/src/components/editor/ResizableLayout.tsx [Client Component SSR]
+    ./Desktop/CODR/src/app/project/page.tsx [Client Component SSR]
+    ./Desktop/CODR/src/app/project/page.tsx [Server Component]
+
+
+./Desktop/CODR/src/components/ui/resizable.tsx:4:1
+Export PanelResizeHandle doesn't exist in target module
+  2 |
+  3 | import { GripVertical } from "lucide-react"
+> 4 | import { Panel, PanelGroup, PanelResizeHandle } from "react-resizable-panels"
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  5 |
+  6 | import { cn } from "@/lib/utils"
+  7 |
+
+The export PanelResizeHandle was not found in module [project]/Desktop/CODR/node_modules/react-resizable-panels/dist/react-resizable-panels.js [app-ssr] (ecmascript).
+Did you mean to import Panel?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import traces:
+  Client Component Browser:
+    ./Desktop/CODR/src/components/ui/resizable.tsx [Client Component Browser]
+    ./Desktop/CODR/src/components/editor/ResizableLayout.tsx [Client Component Browser]
+    ./Desktop/CODR/src/app/project/page.tsx [Client Component Browser]
+    ./Desktop/CODR/src/app/project/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./Desktop/CODR/src/components/ui/resizable.tsx [Client Component SSR]
+    ./Desktop/CODR/src/components/editor/ResizableLayout.tsx [Client Component SSR]
+    ./Desktop/CODR/src/app/project/page.tsx [Client Component SSR]
+    ./Desktop/CODR/src/app/project/page.tsx [Server Component]
+
+
+    at <unknown> (./Desktop/CODR/src/components/ui/resizable.tsx:4:1)
+    at <unknown> (./Desktop/CODR/src/components/ui/resizable.tsx:4:1)
+    at <unknown> (./Desktop/CODR/src/components/ui/resizable.tsx:4:1)
+    at <unknown> (./Desktop/CODR/src/components/ui/resizable.tsx:4:1)
